@@ -1,13 +1,14 @@
 CC     = gcc
 CFLAGS = -std=c99 -Wall -O2
+LDLIBS = -lm
 
 all: grade_app
 
 grade_app: src/main.c src/grade.c src/grade.h
-	$(CC) $(CFLAGS) -o $@ src/main.c src/grade.c
+	$(CC) $(CFLAGS) -o $@ src/main.c src/grade.c $(LDLIBS)
 
 test_runner: tests/test_grade.c src/grade.c src/grade.h
-	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_grade.c src/grade.c -lm
+	$(CC) $(CFLAGS) -Isrc -o $@ tests/test_grade.c src/grade.c $(LDLIBS)
 
 test: test_runner
 	./test_runner

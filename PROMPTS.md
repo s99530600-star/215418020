@@ -79,3 +79,7 @@ average(int sum, int n )。n為0時回傳0.0。請說明為甚麼要寫(doble),�
 因為 C 語言的函式一次只能 `return` 一個值，但 `min_max()` 需要同時算出「最小值」和「最大值」兩個結果，所以透過指標參數把外部變數的地址傳進來，直接把兩個結果寫回去。
 4. 泡沫排序內層迴圈的上限為什麼可以是 `n - 1 - i`?
 因為外層迴圈每跑完一輪，就會把當輪最大的數字「浮」到陣列最後面並固定下來。所以跑了 `i` 輪之後，最後面的 `i` 個數字已經排好了，內層迴圈就不用再重複比較那些已經歸位的數字，寫成 `n - 1 - i` 可以省下不必要的比較次數。
+
+## 加分題（B1 / B5 / B7）
+- **使用 Prompt**：請幫我完成三道加分題：B1 在 `src/grade.c` 加入 `int curve(int score)`（使用 `math.h` 的 `sqrt(score) * 10`，並在 `Makefile` 加上 `-lm`）；B5 加入 `void bubble_sort_count(int a[], int n, int *swaps)` 排序並透過指標回傳交換次數；B7 加入 `void bubble_sort_early(int a[], int n, int *swaps)` 若某一輪沒有交換就 `break` 提早結束，並在 `src/grade.h` 補上宣告、不更動原本 L1-L5 的函式。
+- **結果**：三個函式與 `Makefile` 的 `-lm` 參數皆已加入，執行 `make test` 原本 18/18 測試維持全數通過。
